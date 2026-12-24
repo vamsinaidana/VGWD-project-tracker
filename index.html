@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VGWD Project Tracking</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+
+       <a class="navbar-brand" href="index.html">
+    <img src="https://vgwd.vercel.app/logov.png" alt="VGwd Projects Logo" class="navbar-logo">
+</a>
+
+        <!-- Hamburger Button -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#vgNavbar"
+                aria-controls="vgNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="vgNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Projects</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="closed-project.html">
+                        Closed Project
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="admin.html">Admin</a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="container py-5">
+
+    <div class="page-heading mb-4">
+        <span class="small-label">PROJECT TRACKING PORTAL VGWD</span>
+        <h1>PROJECT <span>DETAILS</span></h1>
+        <p>Track your project progress and stay updated.</p>
+    </div>
+
+    <!-- PROJECT DETAILS -->
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+            <div class="details-card h-100">
+                <h4>Project Information</h4>
+                <hr>
+
+                <div class="detail-row">
+                    <span>Project Name</span>
+                    <strong id="projectName">Loading...</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Client Name</span>
+                    <strong id="clientName">Loading...</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Mobile</span>
+                    <strong id="mobile">Loading...</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Project Due</span>
+                    <strong id="dueDate">Loading...</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Cost of Pay</span>
+                    <strong id="cost">Loading...</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Payment Status</span>
+                    <strong id="paymentStatus">Loading...</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT IMAGE -->
+        <div class="col-lg-5">
+            <div class="project-image-card h-100">
+                <img id="projectImage"
+                     src="https://placehold.co/600x400/fef0e5/f07818?text=Project+Preview"
+                     alt="Project Preview">
+                <div class="image-caption">
+                    <span>YOUR PROJECT</span>
+                    <h4>Building Something Great</h4>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PROJECT WORK STATUS -->
+    <section class="work-section mt-5">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <span class="small-label">LIVE UPDATES</span>
+                <h2>PROJECT WORK <span>STATUS</span></h2>
+                <p class="text-muted mb-0">
+                    Follow every stage of your project.
+                </p>
+            </div>
+
+            <span class="live-badge">● PROJECT TRACKING</span>
+        </div>
+
+        <div id="workStatus" class="details-card">
+            <p class="text-muted mb-0">Loading project progress...</p>
+        </div>
+
+        <!-- PROJECT LINK -->
+        <div id="projectDelivery" class="delivery-card mt-4 d-none">
+            <div>
+                <span class="small-label">PROJECT DELIVERY</span>
+                <h3>Successfully Completed!</h3>
+                <p>Your project is ready. Here is your project link.</p>
+                <a id="projectLink" href="#" target="_blank"
+                   rel="noopener noreferrer" class="btn btn-orange">
+                    View Your Project →
+                </a>
+            </div>
+        </div>
+
+        <!-- PROJECT CLOSED -->
+        <div class="closed-card mt-4" id="closedSection">
+            <div>
+                <h5>Project Closed</h5>
+                <p class="mb-0">This option will be available after project completion.</p>
+            </div>
+
+            <button id="closedButton" class="btn btn-secondary"
+                    disabled>
+                🔒 Project Closed
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="text-center py-4">
+    <p class="mb-0">© 2026 VAMSI GROUP OF WEBDEVELOPMENT PROJECTS. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
