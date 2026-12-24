@@ -1,8 +1,8 @@
 
 // VG PROJECTS - DEMO AUTHENTICATION
 
-const ADMIN_EMAIL = "admin@vgprojects.com";
-const ADMIN_PASSWORD = "VG@12345";
+const ADMIN_EMAIL = "vamsinaidana@gmail.com";
+const ADMIN_PASSWORD = "admin@123";
 
 const AUTH_KEY = "vgAdminLoggedIn";
 
