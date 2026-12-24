@@ -1,0 +1,835 @@
+
+:root {
+    --orange: #F07818;
+    --orange-dark: #D9630C;
+    --light-orange: #FFF3E9;
+    --dark: #252525;
+    --gray: #777;
+    --border: #EEEEEE;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FAFAFA;
+    color: var(--dark);
+}
+
+.navbar {
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    color: var(--dark);
+}
+
+.navbar-brand span,
+.page-heading h1 span,
+.work-section h2 span {
+    color: var(--orange);
+}
+
+.nav-link {
+    font-weight: 600;
+    color: #555;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--orange);
+}
+
+.page-heading h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.page-heading p {
+    color: var(--gray);
+}
+
+.small-label {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.details-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.03);
+}
+
+.details-card h4 {
+    font-weight: 700;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row span {
+    color: var(--gray);
+}
+
+.detail-row strong {
+    text-align: right;
+    font-size: 14px;
+}
+
+.project-image-card {
+    position: relative;
+    min-height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: var(--light-orange);
+}
+
+.project-image-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px;
+    color: white;
+    background: linear-gradient(transparent, rgba(0,0,0,.8));
+}
+
+.image-caption span {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.image-caption h4 {
+    font-weight: 700;
+}
+
+.work-section h2 {
+    font-weight: 800;
+    font-size: 27px;
+    margin-top: 8px;
+}
+
+.live-badge {
+    background: #EAF8EF;
+    color: #188B47;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.delivery-card {
+    padding: 30px;
+    background: var(--light-orange);
+    border: 1px solid #FFD6B5;
+    border-radius: 15px;
+}
+
+.delivery-card h3 {
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.btn-orange {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-orange:hover {
+    background: var(--orange-dark);
+    color: white;
+}
+
+.closed-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    background: #F1F1F1;
+    border: 1px solid #E3E3E3;
+    border-radius: 12px;
+    opacity: .65;
+}
+
+.closed-card h5 {
+    font-weight: 700;
+}
+
+.closed-card p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.closed-card button:disabled {
+    cursor: not-allowed;
+    opacity: .7;
+}
+
+footer {
+    color: #888;
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+}
+
+@media(max-width: 576px) {
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .details-card {
+        padding: 20px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .detail-row strong {
+        text-align: left;
+    }
+
+    .closed-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* admin css */
+
+
+/* ADMIN DASHBOARD */
+
+.admin-heading h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.admin-heading h1 span {
+    color: var(--orange);
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+.form-control,
+.form-select {
+    padding: 11px 13px;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(240,120,24,.12);
+}
+
+.admin-stage {
+    padding: 17px;
+    border: 1px solid #EEEEEE;
+    border-radius: 10px;
+    margin-bottom: 13px;
+    background: #FFF;
+}
+
+.admin-stage h6 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.stage-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.stage-actions button {
+    font-size: 12px;
+    padding: 7px 13px;
+}
+
+.stage-status {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--orange);
+}
+
+@media(max-width:576px) {
+    .admin-heading h1 {
+        font-size: 28px;
+    }
+}
+
+
+/* =================================
+   VG PROJECTS - RESPONSIVE DESIGN
+================================= */
+
+/* TABLET & SMALL LAPTOP */
+@media (max-width: 991px) {
+
+    .navbar {
+        padding: 14px 15px;
+    }
+
+    .navbar-brand {
+        font-size: 21px;
+    }
+
+    .page-heading h1 {
+        font-size: 32px;
+    }
+
+    .admin-heading h1 {
+        font-size: 32px;
+    }
+
+    .details-card {
+        padding: 24px;
+    }
+
+    .project-image-card,
+    .project-image-card img {
+        min-height: 300px;
+    }
+
+    .work-section h2 {
+        font-size: 24px;
+    }
+
+    .delivery-card {
+        padding: 25px;
+    }
+
+    .closed-card {
+        padding: 20px;
+    }
+}
+
+
+/* MOBILE DEVICES */
+@media (max-width: 767px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .navbar {
+        padding: 12px 15px;
+    }
+
+    .navbar-brand {
+        font-size: 19px;
+    }
+
+    .navbar-nav {
+        padding-top: 12px;
+        gap: 5px;
+    }
+
+    .nav-link {
+        padding: 10px 5px;
+    }
+
+    .page-heading {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .page-heading p {
+        font-size: 13px;
+    }
+
+    .admin-heading h1 {
+        font-size: 28px;
+    }
+
+    .details-card {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .details-card h4 {
+        font-size: 19px;
+    }
+
+    .detail-row {
+        padding: 12px 0;
+    }
+
+    .detail-row span,
+    .detail-row strong {
+        font-size: 13px;
+    }
+
+    .project-image-card {
+        min-height: 260px;
+    }
+
+    .project-image-card img {
+        min-height: 260px;
+    }
+
+    .image-caption {
+        padding: 18px;
+    }
+
+    .image-caption h4 {
+        font-size: 19px;
+    }
+
+    .work-section h2 {
+        font-size: 22px;
+    }
+
+    .live-badge {
+        font-size: 10px;
+        padding: 8px 11px;
+    }
+
+    .delivery-card {
+        padding: 20px;
+    }
+
+    .delivery-card h3 {
+        font-size: 21px;
+    }
+
+    .closed-card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .closed-card h5 {
+        font-size: 17px;
+    }
+
+    .btn-orange {
+        padding: 11px 17px;
+        font-size: 13px;
+    }
+
+    .admin-stage {
+        padding: 14px;
+    }
+
+    .stage-actions {
+        gap: 6px;
+    }
+
+    .stage-actions button {
+        padding: 7px 10px;
+    }
+
+    .login-card {
+        padding: 24px !important;
+    }
+
+    footer {
+        text-align: center;
+        font-size: 12px;
+        padding: 20px 10px;
+    }
+}
+
+
+/* SMALL MOBILE DEVICES */
+@media (max-width: 480px) {
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .admin-heading h1 {
+        font-size: 25px;
+    }
+
+    .small-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .details-card {
+        padding: 16px;
+    }
+
+    .project-image-card,
+    .project-image-card img {
+        min-height: 220px;
+    }
+
+    .work-section h2 {
+        font-size: 20px;
+    }
+
+    .delivery-card {
+        padding: 17px;
+    }
+
+    .delivery-card h3 {
+        font-size: 19px;
+    }
+
+    .closed-card {
+        padding: 15px;
+    }
+
+    .stage-actions button {
+        font-size: 11px;
+        padding: 6px 9px;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .btn-orange {
+        width: 100%;
+    }
+
+    .login-card {
+        padding: 20px !important;
+    }
+}
+
+
+/* EXTRA SMALL SCREENS */
+@media (max-width: 360px) {
+
+    .navbar-brand {
+        font-size: 17px;
+    }
+
+    .page-heading h1 {
+        font-size: 22px;
+    }
+
+    .admin-heading h1 {
+        font-size: 22px;
+    }
+
+    .details-card {
+        padding: 13px;
+    }
+
+    .detail-row {
+        gap: 4px;
+    }
+
+    .project-image-card,
+    .project-image-card img {
+        min-height: 190px;
+    }
+
+    .stage-actions {
+        flex-direction: column;
+    }
+
+    .stage-actions button {
+        width: 100%;
+    }
+}
+
+
+/* PREVENT HORIZONTAL OVERFLOW */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+}
+
+/* DELETE ENTIRE PROJECT BUTTON */
+
+#deleteProject {
+    background: #fff;
+    color: #DC3545;
+    border: 1px solid #DC3545;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+#deleteProject:hover {
+    background: #DC3545;
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.2);
+    transform: translateY(-2px);
+}
+
+#deleteProject:active {
+    transform: scale(0.97);
+}
+
+#deleteProject:focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 576px) {
+    #deleteProject {
+        width: 100%;
+        padding: 11px 15px;
+        font-size: 13px;
+    }
+}
+
+/* Navbar */
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.navbar .nav-link {
+    font-weight: 600;
+    color: #333;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: #F07818;
+}
+
+/* Hamburger */
+.navbar-toggler {
+    border: 1px solid #F07818;
+    padding: 7px 10px;
+    box-shadow: none !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(240, 120, 24, 0.15) !important;
+}
+
+.navbar-toggler-icon {
+    filter: none;
+}
+
+/* Mobile Menu */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        padding: 15px 0;
+    }
+
+    .navbar-nav {
+        align-items: flex-start !important;
+        gap: 5px !important;
+    }
+
+    .navbar .nav-link {
+        padding: 10px 5px;
+        width: 100%;
+    }
+}
+.navbar-logo {
+    width: 150px;
+    height: 50px;
+    object-fit: contain;
+    display: block;
+}
+
+@media (max-width: 576px) {
+    .navbar-logo {
+        width: 125px;
+        height: 45px;
+    }
+}
+
+
+/* =================================
+   VG PROJECTS - PREMIUM BACKGROUND
+================================= */
+
+body {
+    background:
+        radial-gradient(
+            circle at 5% 5%,
+            rgba(240, 120, 24, 0.10),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 95% 25%,
+            rgba(255, 180, 120, 0.13),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #FFF9F4 0%,
+            #FFFFFF 45%,
+            #FFF4EA 100%
+        );
+
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Premium Navbar */
+.navbar {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(240, 120, 24, 0.12);
+    box-shadow: 0 5px 25px rgba(40, 25, 10, 0.04);
+}
+
+/* Premium Cards */
+.details-card,
+.delivery-card,
+.login-card {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 12px 35px rgba(70, 40, 15, 0.055);
+    transition: all 0.3s ease;
+}
+
+.details-card:hover,
+.delivery-card:hover {
+    box-shadow: 0 16px 40px rgba(240, 120, 24, 0.09);
+    transform: translateY(-3px);
+}
+
+/* Heading Gradient */
+.page-heading h1,
+.admin-heading h1 {
+    letter-spacing: -1px;
+}
+
+.page-heading h1 span,
+.admin-heading h1 span {
+    background: linear-gradient(
+        90deg,
+        #F07818,
+        #D9630C
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Work Section */
+.work-section {
+    background: rgba(255, 255, 255, 0.55);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid rgba(240, 120, 24, 0.08);
+}
+
+/* Project Image */
+.project-image-card {
+    box-shadow: 0 15px 35px rgba(50, 30, 10, 0.10);
+}
+
+/* Closed Project */
+.closed-card {
+    background: linear-gradient(
+        120deg,
+        #FFF8F2,
+        #F4F4F4
+    );
+    border: 1px solid rgba(240, 120, 24, 0.12);
+}
+
+/* Orange Button */
+.btn-orange {
+    background: linear-gradient(
+        135deg,
+        #F07818,
+        #D9630C
+    );
+    box-shadow: 0 5px 15px rgba(240, 120, 24, 0.18);
+}
+
+.btn-orange:hover {
+    background: linear-gradient(
+        135deg,
+        #D9630C,
+        #B94D00
+    );
+    box-shadow: 0 8px 20px rgba(240, 120, 24, 0.25);
+}
+
+/* Admin Stage */
+.admin-stage {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.025);
+}
+
+/* Footer */
+footer {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .work-section {
+        padding: 17px;
+    }
+
+    .details-card:hover,
+    .delivery-card:hover {
+        transform: none;
+    }
+}

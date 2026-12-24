@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VG Projects | Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            VG<span>PROJECTS</span>
+        </a>
+
+        <div class="ms-auto d-flex gap-4">
+            <a href="index.html" class="nav-link">Projects</a>
+            <a href="admin.html" class="nav-link active">Admin</a>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- ADMIN LOGIN SCREEN -->
+<section id="loginScreen" class="container py-5 d-none">
+
+    <div class="login-card mx-auto">
+
+        <div class="login-icon">VG</div>
+
+        <h3>Admin Login</h3>
+
+        <p class="text-muted">
+            Welcome back! Enter your credentials to access the dashboard.
+        </p>
+
+        <form id="loginForm">
+
+            <label class="form-label">Email Address</label>
+
+            <input
+                type="email"
+                id="loginEmail"
+                class="form-control mb-3"
+                placeholder="Enter admin email"
+                required
+            >
+
+            <label class="form-label">Password</label>
+
+            <input
+                type="password"
+                id="loginPassword"
+                class="form-control mb-3"
+                placeholder="Enter password"
+                required
+            >
+
+            <p id="loginError" class="text-danger small"></p>
+
+            <button type="submit" class="btn btn-orange w-100">
+                Login to Dashboard →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- PROTECTED ADMIN DASHBOARD -->
+<div id="protectedContent" class="d-none">
+
+    <main class="container py-5">
+
+        <!-- DASHBOARD HEADING -->
+        <div class="admin-heading mb-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+                    <span class="small-label">MANAGEMENT PANEL</span>
+
+                    <h1>ADMIN <span>DASHBOARD</span></h1>
+
+                    <p>Manage client details and project progress.</p>
+                </div>
+
+                <button
+                    class="btn btn-outline-danger"
+                    onclick="VGAuth.logout()"
+                >
+                    Logout ↗
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- PROJECT DETAILS FORM -->
+            <div class="col-lg-5">
+
+                <div class="details-card">
+
+                    <h4>Project Information</h4>
+
+                    <p class="text-muted small">
+                        Enter the client's project details.
+                    </p>
+
+                    <hr>
+
+                    <form id="projectForm">
+
+                        <label class="form-label">Project Name</label>
+
+                        <input
+                            type="text"
+                            id="aProjectName"
+                            class="form-control mb-3"
+                            placeholder="Enter project name"
+                            required
+                        >
+
+                        <label class="form-label">Client Name</label>
+
+                        <input
+                            type="text"
+                            id="aClientName"
+                            class="form-control mb-3"
+                            placeholder="Enter client name"
+                            required
+                        >
+
+                        <label class="form-label">Mobile Number</label>
+
+                        <input
+                            type="tel"
+                            id="aMobile"
+                            class="form-control mb-3"
+                            placeholder="Enter mobile number"
+                        >
+
+                        <label class="form-label">Project Due Date</label>
+
+                        <input
+                            type="date"
+                            id="aDueDate"
+                            class="form-control mb-3"
+                        >
+
+                        <label class="form-label">Cost of Project (₹)</label>
+
+                        <input
+                            type="number"
+                            id="aCost"
+                            class="form-control mb-3"
+                            placeholder="Enter amount"
+                        >
+
+                        <label class="form-label">Payment Status</label>
+
+                        <select
+                            id="aPaymentStatus"
+                            class="form-select mb-3"
+                        >
+                            <option value="Pending">Pending</option>
+                            <option value="Partially Paid">Partially Paid</option>
+                            <option value="Paid">Paid</option>
+                        </select>
+
+                        <label class="form-label">Project Image</label>
+
+                        <input
+                            type="file"
+                            id="aProjectImage"
+                            class="form-control mb-3"
+                            accept="image/*"
+                        >
+
+                        <button type="submit" class="btn btn-orange w-100">
+                            Save Project Details
+                        </button>
+                        <button type="button" class="btn btn-outline-danger"
+        id="deleteProject">
+    Delete Entire Project
+</button>
+
+                    </form>
+
+                    <div id="saveMessage" class="mt-3 small"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT WORK MANAGEMENT -->
+            <div class="col-lg-7">
+
+                <div class="details-card mb-4">
+
+                    <h4>Project Work Management</h4>
+
+                    <p class="text-muted small">
+                        Control each project development stage.
+                    </p>
+
+                    <hr>
+
+                    <form id="stageForm" class="d-flex gap-2 mb-4">
+
+                        <input
+                            type="text"
+                            id="stageName"
+                            class="form-control"
+                            placeholder="Example: Home Page"
+                            required
+                        >
+
+                        <button
+                            class="btn btn-orange flex-shrink-0"
+                            type="submit"
+                        >
+                            + Add
+                        </button>
+
+                    </form>
+
+                    <div id="adminStages">
+
+                        <p class="text-muted">
+                            No project stages added yet.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT COMPLETION -->
+                <div class="details-card">
+
+                    <h4>Project Delivery</h4>
+
+                    <p class="text-muted small">
+                        Complete the project and share its link.
+                    </p>
+
+                    <hr>
+
+                    <label class="form-label">
+                        Project Website Link
+                    </label>
+
+                    <input
+                        type="url"
+                        id="deliveryUrl"
+                        class="form-control mb-3"
+                        placeholder="https://yourproject.vercel.app"
+                    >
+
+                    <button
+                        id="completeProject"
+                        class="btn btn-orange w-100 mb-3"
+                    >
+                        Mark Project Completed
+                    </button>
+
+                    <div class="form-check mb-3">
+
+                        <input
+                            type="checkbox"
+                            class="form-check-input"
+                            id="unlockClosed"
+                        >
+
+                        <label
+                            class="form-check-label"
+                            for="unlockClosed"
+                        >
+                            Unlock Project Closed Button
+                        </label>
+
+                    </div>
+
+                    <div id="deliveryMessage" class="small text-muted">
+                        Project is not completed yet.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer class="text-center py-4">
+
+    <p class="mb-0">
+        © 2026 VG Projects. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="auth.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
