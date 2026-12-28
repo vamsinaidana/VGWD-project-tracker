@@ -645,3 +645,22 @@ body {
     color: #202436;
     font-family: "Inter", Arial, sans-serif;
 }
+
+/* In Progress Status */
+.status-badge.in-progress {
+    background: #FFF3E0;
+    color: #E67E22;
+}
+
+.status-badge.in-progress i {
+    background: #E67E22;
+}
+
+/* Progress Fill */
+.progress-fill {
+    width: 10%;
+    height: 100%;
+    background: #F47721;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
